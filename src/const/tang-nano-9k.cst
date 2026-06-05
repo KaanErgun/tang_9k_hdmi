@@ -1,0 +1,30 @@
+// Tang Nano 9K - Gowin GW1NR-9C - pin constraints (.cst)
+// HDMI rainbow project.
+
+// 27 MHz on-board oscillator
+IO_LOC "clk" 52;
+IO_PORT "clk" IO_TYPE=LVCMOS33 PULL_MODE=UP;
+
+// Reset button S1 (active low, internal pull-up)
+IO_LOC "resetn" 4;
+IO_PORT "resetn" PULL_MODE=UP;
+
+// On-board LEDs (active-low)
+IO_LOC "led[0]" 10;
+IO_LOC "led[1]" 11;
+IO_LOC "led[2]" 13;
+IO_LOC "led[3]" 14;
+IO_LOC "led[4]" 15;
+IO_LOC "led[5]" 16;
+
+// HDMI / TMDS differential pairs. The first pin is the positive (_p) pad and
+// the pin after the comma is the negative (_n) pad; the tool constrains the
+// matching _n port by replacing the _p suffix, so only these lines are needed.
+IO_LOC "tmds_clk_p" 69,68;
+IO_PORT "tmds_clk_p" PULL_MODE=NONE DRIVE=8;
+IO_LOC "tmds_d0_p" 71,70;
+IO_PORT "tmds_d0_p" PULL_MODE=NONE DRIVE=8;
+IO_LOC "tmds_d1_p" 73,72;
+IO_PORT "tmds_d1_p" PULL_MODE=NONE DRIVE=8;
+IO_LOC "tmds_d2_p" 75,74;
+IO_PORT "tmds_d2_p" PULL_MODE=NONE DRIVE=8;

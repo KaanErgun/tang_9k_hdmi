@@ -1,0 +1,26 @@
+[project]
+name = "tang_9k_hdmi"
+version = "0.1.0"
+description = "FPGA project for Tang Nano 9K — Gowin GW1NR-9C"
+
+[target]
+family = "gowin"
+device = "GW1NR-9C"
+package = "QFN88P"
+nextpnr_device = "GW1NR-LV9QN88PC6/I5"
+nextpnr_family = "GW1N-9C"
+
+[target.clock]
+frequency = 27000000
+
+[target.board]
+name = "tang-nano-9k"
+constraints = "src/const/tang-nano-9k.cst"
+
+[sources]
+top = "tang_9k_hdmi"
+vhdl = ["src/vhdl/*.vhdl"]
+verilog = []
+
+[build]
+output_dir = "build"
